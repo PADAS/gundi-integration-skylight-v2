@@ -2893,3 +2893,9 @@ async def test_process_events_per_aoi_sends_nothing_when_every_event_was_deliver
     assert not send_mock.called
     assert result["details"]["chunk_delivered"] is True
     assert set_state.call_args.args[3] == "_chunk.run-1-0"
+
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Vessel events such as dark rendezvous and fishing in your areas of interest."
